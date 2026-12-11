@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora Cookie Village · Guildmas Stop O</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <header class="hud">
+    <div class="hud-left">
+      <span class="badge">STOP O · NORTH POLE EDITION</span>
+      <h1>Aurora Cookie Village</h1>
+      <p class="subtitle">Light up the arctic cottages, summon snow Droids, and charge the Aurora Beacon.</p>
+    </div>
+
+    <div class="hud-right">
+      <div class="meter-box">
+        <div class="meter-label">
+          <span>Aurora Charge</span>
+          <span id="charge-pct">0%</span>
+        </div>
+        <div class="meter-bar">
+          <div id="charge-fill" class="meter-fill"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="btn-dash" class="btn btn-primary">Start Gift Dash</button>
+        <button id="btn-aurora" class="btn">Aurora: Bright</button>
+        <button id="btn-sound" class="btn">Sound: On</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="toast" class="toast" role="status" aria-live="polite">Welcome to Aurora Cookie Village! Click any cottage to begin.</div>
+
+    <div id="aurora-ribbon" class="aurora-ribbon"></div>
+
+    <div class="beacon-tower" id="beacon-tower" title="Aurora Beacon">
+      <div class="beacon-orb"></div>
+      <div class="beacon-spire"></div>
+    </div>
+
+    <section class="village" aria-label="Aurora Cookie Village">
+      <article class="cottage c-workshop" data-name="Cookie Workshop" data-note="Baking spiced sugar cookies for the night shift!">
+        <div class="roof"></div>
+        <div class="body">
+          <div class="win"></div>
+          <div class="win"></div>
+          <div class="door"></div>
+        </div>
+        <span class="tag">Cookie Workshop</span>
+      </article>
+
+      <article class="cottage c-observatory" data-name="Elf Observatory" data-note="Tracking sleigh routes & northern lights!">
+        <div class="dome"></div>
+        <div class="body">
+          <div class="win"></div>
+          <div class="door"></div>
+        </div>
+        <span class="tag">Observatory</span>
+      </article>
+
+      <article class="cottage c-station" data-name="North Pole Station" data-note="Droid Express cleared for arctic departure!">
+        <div class="roof"></div>
+        <div class="body">
+          <div class="win"></div>
+          <div class="sign">STATION</div>
+        </div>
+        <span class="tag">Pole Station</span>
+      </article>
+
+      <article class="cottage c-cafe" data-name="Marshmallow Cafe" data-note="Peppermint hot chocolate served warm!">
+        <div class="awning"></div>
+        <div class="body">
+          <div class="win">☕</div>
+        </div>
+        <span class="tag">Marshmallow Cafe</span>
+      </article>
+    </section>
+
+    <div id="droids-layer" class="droids-layer" aria-hidden="true"></div>
+    <div id="gifts-layer" class="gifts-layer"></div>
+  </main>
+
+  <footer class="footer">
+    <span>12 Days of Guildmas · Stop O</span>
+    <span id="stats">Lit: 0/4 · Gifts Caught: 0</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

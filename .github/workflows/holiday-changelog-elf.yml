@@ -1,0 +1,33 @@
+name: Guildmas Stop D - Holiday Changelog Elf
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  changelog-elf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate Holiday Changelog
+        run: |
+          python3 automation/holiday_changelog.py --repo . --limit 15 --out HOLIDAY_CHANGELOG.md
+          cat HOLIDAY_CHANGELOG.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Changelog Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: holiday-changelog
+          path: HOLIDAY_CHANGELOG.md
