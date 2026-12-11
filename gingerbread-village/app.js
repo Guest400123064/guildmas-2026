@@ -85,9 +85,22 @@
     });
   });
 
-  beacon.addEventListener("click", () => {
+  const toggleBeacon = () => {
     beacon.classList.toggle("lit");
     chime(880);
+    toast.textContent = beacon.classList.contains("lit")
+      ? "Aurora Beacon lit!"
+      : "Aurora Beacon dimmed.";
+  };
+
+  beacon.tabIndex = 0;
+  beacon.setAttribute("role", "button");
+  beacon.addEventListener("click", toggleBeacon);
+  beacon.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleBeacon();
+    }
   });
 
   const icons = ["🎁", "❄️", "🌟", "🍪", "🔔"];
